@@ -27,4 +27,8 @@ flags='-std=c++17 -O2 -Wall -Wextra -Wpedantic'
 "$build_dir/kalman_filter_2d"
 "$python" "$python_dir/conjugate_gradient.py"
 "$python" "$python_dir/kalman_filter_2d.py"
+"$python" "$python_dir/gaussian_mixture_discriminant.py"
+"$python" "$python_dir/softmax_cross_entropy.py"
+"$python" "$python_dir/simplex_projected_gradient.py"
+"$python" "$python_dir/stochastic_optimizers.py"
 printf '%s\n' 'All C++ and Python math checks passed.'
