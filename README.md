@@ -1,6 +1,22 @@
-# C++ AI/ML Math Samples
+# AI/ML Math Samples
 
-These dependency-free C++17 samples turn selected computational checks from the provided weeks 1-5 notes into runnable programs. Each program checks a mathematical property and exits nonzero if that check fails.
+This repository contains small AI/ML math examples in C++17, Python, and Rust. The beginner samples need no external libraries.
+
+Run the quick checks, which compile just two small C++ programs:
+
+```sh
+sh cpp_samples/run_tests.sh
+```
+
+Run the full numerical suite when you need the advanced examples too:
+
+```sh
+sh cpp_samples/run_tests.sh --all
+```
+
+Rust examples are under `rust_samples/`; the test runner checks them when `rustc` is installed.
+
+The C++ samples below turn selected computational checks from the provided weeks 1-5 notes into runnable programs. Each program checks a mathematical property and exits nonzero if that check fails.
 
 | Sample | Notes topic | Checks |
 | --- | --- | --- |
@@ -14,12 +30,12 @@ These dependency-free C++17 samples turn selected computational checks from the 
 
 Matching standard-library-only Python references and checks live in `../python_samples/`.
 
-Run the complete compile-and-check suite from the repository root:
+The default test-runner mode is quick. The full compile-and-check suite is:
 
 ```sh
-sh cpp_samples/run_tests.sh
+sh cpp_samples/run_tests.sh --all
 ```
 
-The runner checks both languages. Set `CXX` to select another C++17 compiler or `PYTHON` to select a Python 3 interpreter, for example `CXX=clang++ PYTHON=python3 sh cpp_samples/run_tests.sh`.
+Set `CXX` to select another C++17 compiler or `PYTHON` to select a Python 3 interpreter.
 
 This is a portable CPU reference and educational test suite, not a production library or a HIP/ROCm implementation. For larger workloads, use a tested linear-algebra backend, define data and precision requirements, and benchmark a GPU implementation against these small reference checks.

@@ -10,6 +10,8 @@ These standard-library-only Python 3 examples complement the C++17 samples and c
 | `softmax_cross_entropy.py` | Information theory and classification | Stable softmax, cross-entropy, central-difference gradient |
 | `simplex_projected_gradient.py` | Convex constraints | Simplex projection, feasibility, and projected gradient |
 | `stochastic_optimizers.py` | Stochastic optimization | SGD, momentum, and Adam on an ill-conditioned quadratic |
+| `basics.py` | Vectors | Dot product and arithmetic mean |
+| `gradient_descent.py` | Optimization | Minimize a one-dimensional quadratic |
 
 Run one script directly:
 
@@ -17,8 +19,10 @@ Run one script directly:
 python3 python_samples/softmax_cross_entropy.py
 ```
 
-Run every C++ and Python numerical check:
+Run the short beginner checks:
 
 ```sh
 sh cpp_samples/run_tests.sh
 ```
+
+Run every C++ and Python numerical check with `sh cpp_samples/run_tests.sh --all`.
