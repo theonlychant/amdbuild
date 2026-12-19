@@ -41,6 +41,7 @@ case "$mode" in
 		"$cxx" $full_flags "$sample_dir/quadratic_optimizers.cpp" -o "$build_dir/quadratic_optimizers"
 		"$cxx" $full_flags "$sample_dir/conjugate_gradient.cpp" -o "$build_dir/conjugate_gradient"
 		"$cxx" $full_flags "$sample_dir/kalman_filter_2d.cpp" -o "$build_dir/kalman_filter_2d"
+		"$cxx" $full_flags "$sample_dir/neural_network_calculus.cpp" -o "$build_dir/neural_network_calculus"
 
 		"$build_dir/logistic_regression"
 		"$build_dir/ridge_regression_qr"
@@ -49,12 +50,23 @@ case "$mode" in
 		"$build_dir/quadratic_optimizers"
 		"$build_dir/conjugate_gradient"
 		"$build_dir/kalman_filter_2d"
+		"$build_dir/neural_network_calculus"
 		"$python" "$python_dir/conjugate_gradient.py"
 		"$python" "$python_dir/kalman_filter_2d.py"
 		"$python" "$python_dir/gaussian_mixture_discriminant.py"
 		"$python" "$python_dir/softmax_cross_entropy.py"
 		"$python" "$python_dir/simplex_projected_gradient.py"
 		"$python" "$python_dir/stochastic_optimizers.py"
+		"$python" "$python_dir/neural_network_calculus.py"
+		if command -v rustc >/dev/null 2>&1; then
+			rustc --edition=2021 "$rust_dir/neural_network_calculus.rs" -o "$build_dir/rust_neural_network_calculus"
+			"$build_dir/rust_neural_network_calculus"
+		fi
+		if "$python" -c 'import torch' >/dev/null 2>&1; then
+			"$python" "$python_dir/pytorch_autograd.py"
+		else
+			printf '%s\n' 'PyTorch check skipped: install CPU PyTorch to run python_samples/pytorch_autograd.py.'
+		fi
 		printf '%s\n' 'Full C++, Python, and available Rust checks passed.'
 		;;
 	*)

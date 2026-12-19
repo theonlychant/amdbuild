@@ -12,6 +12,8 @@ These standard-library-only Python 3 examples complement the C++17 samples and c
 | `stochastic_optimizers.py` | Stochastic optimization | SGD, momentum, and Adam on an ill-conditioned quadratic |
 | `basics.py` | Vectors | Dot product and arithmetic mean |
 | `gradient_descent.py` | Optimization | Minimize a one-dimensional quadratic |
+| `neural_network_calculus.py` | Week 6: neural-network calculus | Two-layer backpropagation, VJPs, residual gradients, finite differences |
+| `pytorch_autograd.py` | Week 6: automatic differentiation | Optional CPU autograd graph, VJP, and float precision comparison |
 
 Run one script directly:
 

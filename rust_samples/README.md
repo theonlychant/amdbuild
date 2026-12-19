@@ -4,6 +4,7 @@ These short examples use only the Rust standard library:
 
 - `vector_math.rs` computes a dot product and mean, with input checks.
 - `gradient_descent.rs` minimizes a one-dimensional quadratic.
+- `neural_network_calculus.rs` checks two-layer backpropagation, softmax cross-entropy, VJPs, residual gradients, and finite differences.
 
 Compile and run one directly:
 
